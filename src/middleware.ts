@@ -1,7 +1,14 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+const BLOCKED_BOTS = ['meta-externalagent', 'bytespider'];
+
 export async function middleware(request: NextRequest) {
+  const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
+  if (BLOCKED_BOTS.some((bot) => userAgent.includes(bot))) {
+    return new NextResponse('Forbidden', { status: 403 });
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,

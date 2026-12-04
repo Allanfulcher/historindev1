@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import RuaHistoria from '../../../_components/RuaHistoria';
 import { supabaseBrowser } from '@/lib/supabase/client';
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ ruaId: string; historiaId: string }>;
 };

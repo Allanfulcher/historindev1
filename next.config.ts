@@ -29,6 +29,19 @@ const nextConfig: NextConfig = {
     // Disable content security policy for SVG
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async headers() {
+    return [
+      {
+        source: '/rua/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, s-maxage=3600, stale-while-revalidate=86400',
+          },
+        ],
+      },
+    ];
+  },
   // Move serverComponentsExternalPackages to root level
   serverExternalPackages: [],
   // Disable experimental features that may cause build issues
